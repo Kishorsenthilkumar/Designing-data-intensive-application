@@ -1,0 +1,26 @@
+services:
+  primary:
+    image: bitnamilegacy/postgresql:15
+    environment:
+      POSTGRESQL_REPLICATION_MODE: master
+      POSTGRESQL_REPLICATION_USER: replicator
+      POSTGRESQL_REPLICATION_PASSWORD: replicator
+      POSTGRESQL_USERNAME: postgres
+      POSTGRESQL_PASSWORD: postgres
+      POSTGRESQL_DATABASE: testdb
+    ports:
+      - "5433:5432"
+
+  replica:
+    image: bitnamilegacy/postgresql:15
+    environment:
+      POSTGRESQL_REPLICATION_MODE: slave
+      POSTGRESQL_REPLICATION_USER: replicator
+      POSTGRESQL_REPLICATION_PASSWORD: replicator
+      POSTGRESQL_MASTER_HOST: primary
+      POSTGRESQL_USERNAME: postgres
+      POSTGRESQL_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    depends_on:
+      - primary
